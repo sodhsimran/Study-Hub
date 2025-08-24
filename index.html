@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub // Cyberpunk Edition</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --background: #0d0221;
+            --surface: rgba(10, 5, 30, 0.8);
+            --primary: #00f6ff;
+            --accent: #ff00e5;
+            --secondary: #241b4a;
+            --success: #00ff9b;
+            --text-main: #f0f0f0;
+            --text-secondary: #a7a2c3;
+            --glow-color: rgba(0, 246, 255, 0.5);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(var(--primary) 1px, transparent 1px),
+                linear-gradient(90deg, var(--primary) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move-grid 20s linear infinite;
+        }
+        @keyframes move-grid {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 1px, rgba(0,0,0,0.4) 2px);
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background-color: var(--surface);
+            backdrop-filter: blur(5px);
+            padding: 25px 30px;
+            border-radius: 8px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 25px var(--glow-color), inset 0 0 10px var(--glow-color);
+        }
+
+        #main-title {
+            color: var(--primary);
+            text-shadow: 0 0 5px var(--glow-color);
+            text-align: center;
+            font-size: 2em;
+            letter-spacing: .2em;
+            transition: 0.2s;
+        }
+        #main-title:hover {
+            animation: glitch 1s linear infinite;
+        }
+        @keyframes glitch {
+            2%,64%{ transform: translate(2px,0) skew(0deg); }
+            4%,60%{ transform: translate(-2px,0) skew(0deg); }
+            62%{ transform: translate(0,0) skew(5deg); }
+        }
+        
+        nav.tabs {
+            display: flex;
+            border-bottom: 1px solid var(--primary);
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--glow-color);
+            border-bottom-color: var(--primary);
+        }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        
+        h2 {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: var(--primary);
+            text-shadow: 0 0 4px var(--glow-color);
+            border-bottom: 1px solid var(--secondary);
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            background-color: var(--background);
+            color: var(--primary);
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            transition: box-shadow 0.3s;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        button {
+            padding: 12px 22px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: inset 0 0 5px var(--accent), 0 0 5px var(--accent);
+            text-shadow: 0 0 3px var(--accent);
+        }
+        button:hover {
+            background: var(--accent);
+            color: var(--background);
+            text-shadow: none;
+            box-shadow: inset 0 0 10px white, 0 0 20px var(--accent);
+        }
+
+        ul { list-style-type: none; padding: 0; }
+        li {
+            display: flex;
+            align-items: center;
+            padding: 14px;
+            background-color: var(--secondary);
+            border-radius: 4px;
+            border-left: 3px solid var(--primary);
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        li:hover {
+            background-color: #382c6d;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+        .task-actions button { background: none; box-shadow: none; border: none; }
+        
+        #level-display {
+            color: var(--background);
+            font-weight: 700;
+            background: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            box-shadow: 0 0 8px var(--accent);
+        }
+        #xp-bar { background: var(--accent); }
+        
+        .flashcard-front, .flashcard-back {
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+        .flashcard-front { background: var(--secondary); color: var(--primary); }
+        .flashcard-back { background: var(--secondary); color: var(--success); }
+        
+        #time-display {
+            text-shadow: 0 0 15px var(--glow-color);
+        }
+        .timer-modes button.active {
+            background: var(--accent);
+            color: var(--background);
+            text-shadow: none;
+        }
+
+        .player-stats { margin-bottom: 25px; } .stats-info { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 0.9em; } .xp-bar-container { width: 100%; height: 12px; background-color: var(--xp-bar-bg); border-radius: 10px; overflow: hidden; } li.completed { opacity: 0.5; border-left-color: var(--text-secondary); } li.completed .task-text { text-decoration: line-through; } @keyframes xp-popup-anim { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-50px) scale(1.2); opacity: 0; } } .xp-popup { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 1.2em; pointer-events: none; animation: xp-popup-anim 1s ease-out forwards; color: var(--gold); } .flashcard-container { perspective: 1000px; margin-bottom: 20px; } .flashcard { width: 100%; height: 200px; position: relative; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer; } .flashcard.is-flipped { transform: rotateY(180deg); } .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; justify-content: center; align-items: center; font-size: 1.5em; text-align: center; padding: 20px; border-radius: 8px; box-sizing: border-box; } .flashcard-back { transform: rotateY(180deg); } #no-cards-msg { text-align: center; color: var(--text-secondary); } .flashcard-nav { display: flex; justify-content: center; gap: 15px; margin-top: 10px;} .timer-container { text-align: center; } .timer-modes, .timer-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; } .level-up-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; } .level-up-modal.active { opacity: 1; pointer-events: auto; } .level-up-content { text-align: center; color: var(--gold); } .level-up-content h1 { font-size: 5em; margin: 0; text-shadow: 0 0 25px var(--gold); } .level-up-content p { font-size: 1.5em; color: var(--text-main); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-title">STUDY HUB</h1>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="todo">🎯 Quest Log</button>
+            <button class="tab-btn" data-tab="flashcards">📇 Flashcards</button>
+            <button class="tab-btn" data-tab="timer">⏱️ Focus Timer</button>
+        </nav>
+        <section id="todo" class="content-section active"></section>
+        <section id="flashcards" class="content-section"></section>
+        <section id="timer" class="content-section"></section>
+    </div>
+    <div class="level-up-modal" id="level-up-modal">
+        <div class="level-up-content">
+            <h1>LEVEL UP!</h1>
+            <p id="level-up-subtitle"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('todo').innerHTML = `<div class="player-stats"><div class="stats-info"><span id="level-display"></span><span id="xp-display"></span></div><div class="xp-bar-container"><div id="xp-bar"></div></div></div><form id="task-form" class="input-form"><input type="text" id="task-input" placeholder="Add a new quest..." autocomplete="off"><button type="submit">Add</button></form><main><h2>Active Quests</h2><ul id="pending-tasks"></ul><h2>Completed Quests</h2><ul id="completed-tasks"></ul></main>`;
+            document.getElementById('flashcards').innerHTML = `<div class="flashcard-container"><p id="no-cards-msg"></p><div class="flashcard" id="flashcard"><div class="flashcard-face flashcard-front" id="flashcard-front"></div><div class="flashcard-face flashcard-back" id="flashcard-back"></div></div></div><div class="flashcard-nav"><button id="prev-card-btn">Previous</button><button id="next-card-btn">Next</button></div><h2>Add New Flashcard</h2><form id="flashcard-form" class="input-form" style="flex-direction: column;"><input type="text" id="flashcard-question" placeholder="Question or term..." required><input type="text" id="flashcard-answer" placeholder="Answer or definition..." required><button type="submit">Add Card</button></form>`;
+            document.getElementById('timer').innerHTML = `<div class="timer-container"><div class="timer-modes"><button id="pomodoro-btn" class="active">Pomodoro</button><button id="short-break-btn">Short Break</button><button id="long-break-btn">Long Break</button></div><div id="time-display">25:00</div><div class="timer-controls"><button id="start-pause-btn">Start</button><button id="reset-btn">Reset</button></div><div class="custom-timer-form"><form id="custom-timer-form" class="input-form"> <input type="number" id="custom-minutes-input" placeholder="Enter minutes..." min="1"> <button type="submit">Set Time</button></form></div></div>`;
+            
+            const elements = {
+                timeDisplay: document.getElementById('time-display'),
+                startPauseBtn: document.getElementById('start-pause-btn'),
+                resetBtn: document.getElementById('reset-btn'),
+                pomodoroBtn: document.getElementById('pomodoro-btn'),
+                shortBreakBtn: document.getElementById('short-break-btn'),
+                longBreakBtn: document.getElementById('long-break-btn'),
+                customTimerForm: document.getElementById('custom-timer-form'),
+                customMinutesInput: document.getElementById('custom-minutes-input'),
+                tabs: document.querySelectorAll('.tab-btn'),
+                contentSections: document.querySelectorAll('.content-section'),
+                taskForm: document.getElementById('task-form'),
+                taskInput: document.getElementById('task-input'),
+                pendingTasksList: document.getElementById('pending-tasks'),
+                completedTasksList: document.getElementById('completed-tasks'),
+                levelDisplay: document.getElementById('level-display'),
+                xpDisplay: document.getElementById('xp-display'),
+                xpBar: document.getElementById('xp-bar'),
+                flashcardForm: document.getElementById('flashcard-form'),
+                flashcardQuestionInput: document.getElementById('flashcard-question'),
+                flashcardAnswerInput: document.getElementById('flashcard-answer'),
+                flashcard: document.getElementById('flashcard'),
+                flashcardFront: document.getElementById('flashcard-front'),
+                flashcardBack: document.getElementById('flashcard-back'),
+                noCardsMsg: document.getElementById('no-cards-msg'),
+                prevCardBtn: document.getElementById('prev-card-btn'),
+                nextCardBtn: document.getElementById('next-card-btn'),
+                levelUpModal: document.getElementById('level-up-modal'),
+                levelUpSubtitle: document.getElementById('level-up-subtitle'),
+            };
+
+            let state = { tasks: [], flashcards: [], user: { level: 1, xp: 0, xpToNextLevel: 100 }, currentFlashcardIndex: 0 };
+            
+            let timerInterval = null;
+            let totalSeconds = 25 * 60;
+            let initialTime = 25 * 60;
+            let isRunning = false;
+            const timeSettings = { pomodoro: 25, 'short-break': 5, 'long-break': 15 };
+
+            // --- ALL LOGIC ISOLATED AND CHECKED ---
+            
+            // --- Navigation & Global State (Stable) ---
+            elements.tabs.forEach(tab => tab.addEventListener('click', () => { elements.tabs.forEach(t => t.classList.remove('active')); elements.contentSections.forEach(s => s.classList.remove('active')); tab.classList.add('active'); document.getElementById(tab.dataset.tab).classList.add('active'); }));
+            const loadState = () => { if(localStorage.getItem('studyHubState')) state = JSON.parse(localStorage.getItem('studyHubState')); };
+            const saveState = () => localStorage.setItem('studyHubState', JSON.stringify(state));
+            const showXpGain = (targetElement) => { const xpPopup = document.createElement('div'); xpPopup.className = 'xp-popup'; xpPopup.textContent = '+25 XP'; targetElement.closest('li').appendChild(xpPopup); setTimeout(() => xpPopup.remove(), 1000); };
+            const showLevelUpModal = () => { elements.levelUpSubtitle.textContent = `You have reached Level ${state.user.level}!`; elements.levelUpModal.classList.add('active'); setTimeout(() => elements.levelUpModal.classList.remove('active'), 2500); };
+
+            // --- To-Do List Logic (Stable) ---
+            elements.taskForm.addEventListener('submit', e => { e.preventDefault(); const text = elements.taskInput.value.trim(); if (text) { state.tasks.push({ id: Date.now(), text, completed: false }); elements.taskInput.value = ''; updateToDoUI(); } });
+            const completeTask = (taskId, buttonElement) => { const task = state.tasks.find(t => t.id === taskId); if (task && !task.completed) { task.completed = true; showXpGain(buttonElement); addXp(25); } updateToDoUI(); };
+            const deleteTask = taskId => { state.tasks = state.tasks.filter(t => t.id !== taskId); updateToDoUI(); };
+            const addXp = amount => { state.user.xp += amount; if (state.user.xp >= state.user.xpToNextLevel) { state.user.level++; const leftoverXp = state.user.xp - state.user.xpToNextLevel; state.user.xp = leftoverXp; state.user.xpToNextLevel = Math.floor(state.user.xpToNextLevel * 1.5); showLevelUpModal(); } };
+            const updateToDoUI = () => { const renderList = (listElement, tasks, isCompleted) => { listElement.innerHTML = ''; tasks.forEach((task) => { const li = document.createElement('li'); li.innerHTML = `<span class="task-text">${task.text}</span><div class="task-actions"></div>`; const actionsDiv = li.querySelector('.task-actions'); const deleteBtn = document.createElement('button'); deleteBtn.className = 'delete-btn'; deleteBtn.innerHTML = '&#10005;'; deleteBtn.onclick = () => deleteTask(task.id); actionsDiv.appendChild(deleteBtn); if (!isCompleted) { const completeBtn = document.createElement('button'); completeBtn.className = 'complete-btn'; completeBtn.innerHTML = '&#10003;'; completeBtn.onclick = e => completeTask(task.id, e.target); actionsDiv.prepend(completeBtn); } else { li.classList.add('completed'); } listElement.prepend(li); }); }; renderList(elements.pendingTasksList, state.tasks.filter(t => !t.completed), false); renderList(elements.completedTasksList, state.tasks.filter(t => t.completed), true); elements.levelDisplay.textContent = `Level ${state.user.level}`; elements.xpDisplay.textContent = `${state.user.xp} / ${state.user.xpToNextLevel} XP`; elements.xpBar.style.width = `${(state.user.xp / state.user.xpToNextLevel) * 100}%`; saveState(); };
+
+            // --- Flashcard Logic (FIXED & Stable) ---
+            const updateFlashcardUI = () => {
+                // FIXED: Reset flip state BEFORE updating content to prevent answer reveal.
+                elements.flashcard.classList.remove('is-flipped');
+
+                if (state.flashcards.length > 0) {
+                    elements.noCardsMsg.style.display = 'none';
+                    elements.flashcard.style.display = 'block';
+                    const card = state.flashcards[state.currentFlashcardIndex];
+                    elements.flashcardFront.textContent = card.q;
+                    elements.flashcardBack.textContent = card.a;
+                } else {
+                    elements.noCardsMsg.style.display = 'block';
+                    elements.flashcard.style.display = 'none';
+                }
+                saveState();
+            };
+            elements.flashcardForm.addEventListener('submit', e => { e.preventDefault(); state.flashcards.push({ q: elements.flashcardQuestionInput.value, a: elements.flashcardAnswerInput.value }); elements.flashcardQuestionInput.value = ''; elements.flashcardAnswerInput.value = ''; if (state.flashcards.length === 1) state.currentFlashcardIndex = 0; updateFlashcardUI(); });
+            elements.flashcard.addEventListener('click', () => elements.flashcard.classList.toggle('is-flipped'));
+            elements.prevCardBtn.addEventListener('click', () => { if (state.currentFlashcardIndex > 0) { state.currentFlashcardIndex--; updateFlashcardUI(); } });
+            elements.nextCardBtn.addEventListener('click', () => { if (state.currentFlashcardIndex < state.flashcards.length - 1) { state.currentFlashcardIndex++; updateFlashcardUI(); } });
+
+            // --- Timer Logic (Stable) ---
+            const updateTimerDisplay = () => { const minutes = Math.floor(totalSeconds / 60); const seconds = totalSeconds % 60; elements.timeDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`; };
+            const stopTimer = () => { clearInterval(timerInterval); isRunning = false; elements.startPauseBtn.textContent = 'Start'; };
+            const startTimer = () => { if (isRunning) return; isRunning = true; elements.startPauseBtn.textContent = 'Pause'; timerInterval = setInterval(() => { totalSeconds--; updateTimerDisplay(); if (totalSeconds < 0) { stopTimer(); alert("Time's up!"); const currentModeBtn = Array.from(document.querySelectorAll('.timer-modes button')).find(b => b.classList.contains('active')); const currentMode = currentModeBtn ? currentModeBtn.id.replace('-btn', '') : 'pomodoro'; if (currentMode === 'pomodoro') { setMode('short-break'); } else { setMode('pomodoro'); } } }, 1000); };
+            const toCamelCase = (str) => str.replace(/-([a-z])/g, g => g[1].toUpperCase());
+            const setMode = (mode) => { stopTimer(); const minutes = timeSettings[mode]; totalSeconds = minutes * 60; initialTime = totalSeconds; document.querySelectorAll('.timer-modes button').forEach(b => b.classList.remove('active')); const btnElementName = toCamelCase(mode) + 'Btn'; if (elements[btnElementName]) { elements[btnElementName].classList.add('active'); } updateTimerDisplay(); };
+            elements.startPauseBtn.addEventListener('click', () => { isRunning ? stopTimer() : startTimer(); });
+            elements.resetBtn.addEventListener('click', () => { stopTimer(); totalSeconds = initialTime; updateTimerDisplay(); });
+            elements.pomodoroBtn.addEventListener('click', () => setMode('pomodoro'));
+            elements.shortBreakBtn.addEventListener('click', () => setMode('short-break'));
+            elements.longBreakBtn.addEventListener('click', () => setMode('long-break'));
+            elements.customTimerForm.addEventListener('submit', (e) => { e.preventDefault(); const minutes = parseInt(elements.customMinutesInput.value, 10); if (minutes > 0 && minutes <= 180) { stopTimer(); totalSeconds = minutes * 60; initialTime = totalSeconds; document.querySelectorAll('.timer-modes button').forEach(b => b.classList.remove('active')); updateTimerDisplay(); elements.customMinutesInput.value = ''; } else { alert('Please enter a valid number of minutes (1-180).'); } });
+            
+            // --- Initial Load ---
+            loadState();
+            updateToDoUI();
+            updateFlashcardUI();
+            updateTimerDisplay();
+        });
+    </script>
+</body>
+</html>
